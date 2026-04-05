@@ -16,6 +16,9 @@ body {
     background: rgba(0, 0, 0, 0.7);
     padding: 20px;
     border-radius: 10px;
+    text-align: center;
+    width: 80%;
+    max-width: 300px;
 }
 
 #uiControls {
@@ -25,6 +28,7 @@ body {
     z-index: 20;
     display: flex;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 #uiControls button, #uiControls label {
@@ -37,6 +41,7 @@ body {
     font-family: sans-serif;
     font-size: 14px;
     transition: background-color 0.3s;
+    box-sizing: border-box;
 }
 
 #uiControls button:hover, #uiControls label:hover {
@@ -59,6 +64,7 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0,0,0,0.5);
     background-color: #000;
+    transition: all 0.3s ease;
 }
 
 #videoElement, #guidesCanvas {
@@ -75,5 +81,53 @@ body {
     position: absolute;
     top: 0;
     left: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: 1;
+}
+
+@media (max-width: 768px) {
+    #uiControls {
+        top: 15px;
+        left: 15px;
+        right: 15px;
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    #uiControls button, #uiControls label {
+        padding: 8px 12px;
+        font-size: 13px;
+        flex: 1;
+        text-align: center;
+    }
+
+    #cameraContainer {
+        width: 280px;
+        height: 157px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    #uiControls {
+        flex-direction: column;
+    }
+
+    #uiControls button, #uiControls label {
+        width: 100%;
+    }
+
+    #cameraContainer {
+        width: 200px;
+        height: 112px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    #loading {
+        font-size: 16px;
+        padding: 15px;
+    }
 }
